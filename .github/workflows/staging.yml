@@ -36,6 +36,7 @@ jobs:
           sed 's|^site_url: https://w4erj.com/|site_url: https://2richjohnson.github.io/w4erj.com/|' mkdocs.yml > mkdocs.staging.yml
           printf '\nextra:\n  staging: true\n' >> mkdocs.staging.yml
       - run: zensical build -f mkdocs.staging.yml
+      - run: python tools/bust.py site
       - name: Keep search engines out
         run: |
           printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
