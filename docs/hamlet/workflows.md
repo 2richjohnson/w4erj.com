@@ -14,4 +14,4 @@ Winlink), one radio taking turns, pausing your hamlet while you ragchew, and how
 
 [Open the diagrams full screen](../explore/workflows/){ target=_blank }.
 
-<iframe class="embed" src="../../explore/workflows/" title="HAMLET workflows" loading="lazy"></iframe>
+<iframe class="embed" src="../explore/workflows/" title="HAMLET workflows" loading="lazy"></iframe>
