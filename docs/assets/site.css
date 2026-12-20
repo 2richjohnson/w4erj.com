@@ -54,3 +54,12 @@ body { font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #f2a93b; }
 .md-header__source { display: none; }
 .md-header, .md-header__title, .md-header__topic, .md-header__button { color: #f5efe3; }
+
+/* the HAMLET logo on every page: bigger in the header, and kept on phones (the theme hides it there) */
+.md-header__button.md-logo { margin: .1rem .3rem; padding: .2rem; }
+.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 2.2rem; width: auto; }
+@media screen and (max-width: 76.2344em) {
+  .md-header__button.md-logo { display: inline-block !important; }
+  .md-header__button.md-logo img { height: 1.9rem; }
+}
+.md-nav__title .md-nav__button.md-logo img { height: 3rem; }
