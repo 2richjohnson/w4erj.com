@@ -1,6 +1,6 @@
 # Install
 
-*Written for HAMLET 0.3.0.*
+*Written for HAMLET 0.4.0.*
 
 ## Windows
 

@@ -1,6 +1,6 @@
 # Operating
 
-*Written for HAMLET 0.3.0.*
+*Written for HAMLET 0.4.0.*
 
 You run HAMLET from the **console** in a browser, on your phone or computer, on your home network.
 
@@ -8,6 +8,7 @@ You run HAMLET from the **console** in a browser, on your phone or computer, on 
 
 | Tab | For |
 |---|---|
+| **Workflow** | The first screen: set up radios, pick the long-haul mode, your direct links, and a status strip. *New in 0.4.0* |
 | **Dashboard** | Channel status, the radio panel, the waterfall, recent activity |
 | **Heard map** | Every station your radios decode, by mode, with conversations in progress |
 | **Monitor** | Everything on the air, filtered by channel or to your own traffic |
@@ -28,6 +29,26 @@ for each mode. The preview shows exactly what an APRS, JS8, packet or VARA visit
 - Visitors leave messages with `MSG`. Ones for you show in **Messages** and on the dashboard.
 - Messages for other hams are held. If that ham is heard on APRS, short ones go out live; otherwise they wait for `R`.
 - You can send a message yourself, choosing the route or letting HAMLET pick.
+
+## Winlink last hop
+
+*New in 0.4.0, early.* Messages for you that stay unread for a while (2 hours by default) can go to your Winlink
+mailbox, so they reach you on your phone or Winlink client. It uses the **Pat** Winlink client over the internet,
+send-only, and needs your own Winlink account. Add to your settings file:
+
+```toml
+[winlink]
+enabled = true
+to = "YOURCALL"     # your Winlink address, or an email
+after_min = 120
+```
+
+Then put your Winlink password into Pat (`pat configure`; HAMLET never sees it) and press **Send a test** in the
+**Messages** tab.
+
+## Opening tab
+
+At the bottom of the **Workflow** tab, **Open HAMLET on** sets which tab the console opens on, for every browser.
 
 ## Attended and unattended
 

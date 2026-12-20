@@ -25,9 +25,9 @@ No internet needed.
 <div class="release" markdown>
 <span class="rel-tag">Latest release</span>
 
-**HAMLET 0.3.0** · 20 December 2026 · *early preview*
+**HAMLET 0.4.0** · 20 December 2026 · *early preview*
 
-[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.3.0){ .md-button }
+[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.4.0){ .md-button }
 </div>
 <!-- release:home:end -->
 
@@ -57,6 +57,7 @@ From Johnston, South Carolina (EM93). Send `?` or `MENU` and reply with a number
 <div markdown>
 ### News
 
+- **[HAMLET 0.4.0: a Workflow screen and Winlink](news/posts/hamlet-0-4-0.md)**<br><small>20 December 2026</small>
 - **[HAMLET 0.3.0: an early preview](news/posts/hamlet-0-3-0.md)**<br><small>20 December 2026</small>
 
 [All news](news/index.md)

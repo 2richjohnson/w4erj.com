@@ -1,6 +1,6 @@
 # Getting started
 
-*Written for HAMLET 0.3.0.*
+*Written for HAMLET 0.4.0.*
 
 The quickest way to see HAMLET is the **simulator**: it runs the whole console with pretend stations, so you can try
 every feature without a radio.
@@ -23,7 +23,7 @@ every feature without a radio.
 
 ## 2. Open the console
 
-Browse to **http://localhost:8090**. The **Simulator** tab plays the other hams: send yourself an APRS message,
+Browse to **http://localhost:8090**. It opens on the **Workflow** tab, which shows what to set up next. The **Simulator** tab plays the other hams: send yourself an APRS message,
 connect as a packet station, or page the operator for a chat.
 
 ## 3. Things to try

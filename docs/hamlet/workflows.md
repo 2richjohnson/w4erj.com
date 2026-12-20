@@ -10,7 +10,7 @@ Winlink), one radio taking turns, pausing your hamlet while you ragchew, and how
 
 !!! note "Mostly proposed"
     Diagrams marked **PROPOSED** aren't built yet. The first piece, handing unread messages to your Winlink mailbox
-    over the internet, is working on W4ERJ's station and will come in a later release.
+    over the internet, is in **HAMLET 0.4.0** (early). Radio routes to Winlink come later.
 
 [Open the diagrams full screen](../explore/workflows/){ target=_blank }.
 

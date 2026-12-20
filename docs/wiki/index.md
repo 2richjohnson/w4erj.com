@@ -1,6 +1,6 @@
 # Wiki
 
-How to install, set up and operate HAMLET. These pages are written for **HAMLET 0.3.0**.
+How to install, set up and operate HAMLET. These pages are written for **HAMLET 0.4.0**.
 
 <div class="grid cards" markdown>
 

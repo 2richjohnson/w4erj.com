@@ -1,6 +1,6 @@
 # Radios
 
-*Written for HAMLET 0.3.0.*
+*Written for HAMLET 0.4.0.*
 
 HAMLET talks to your radio the way any digital-mode program does: **audio** through a sound card, **push-to-talk**,
 and, for an HF rig, optional **radio control** (CAT).
@@ -23,8 +23,12 @@ rolls back automatically if a change stops something working.
 
 ## One HF radio, several modes
 
-An HF rig can carry several channels (HF packet, JS8, VARA, PSK31), one at a time. The **radio panel** on the
-Dashboard shows where the rig is and has one-click presets for each mode. HAMLET checks the radio's actual frequency and sideband before
+An HF rig can carry several channels (HF packet, JS8, VARA, PSK31), one at a time. The console's **Workflow** tab
+shows which mode the radio is on and tunes to another with one click (click the same mode again to change band).
+The **radio panel** on the Dashboard has one-click presets too.
+
+A preset and a channel go together: if you add a preset in **Radios → Radio control → Presets**, also add its
+frequency to the matching channel's **Frequency** list, or HAMLET won't send anything unattended there. HAMLET checks the radio's actual frequency and sideband before
 it transmits on any channel.
 
 ## Tips
