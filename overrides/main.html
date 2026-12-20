@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {% if config.extra.staging %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% endblock %}
+{% block announce %}
+  {% if config.extra.staging %}<strong>Draft preview</strong> of w4erj.com. Not published yet.{% endif %}
+{% endblock %}

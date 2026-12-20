@@ -1,6 +1,6 @@
 # What is HAMLET?
 
-**HAMLET is an open, any-mode microsite and messaging system for amateur radio.** Your station hosts a few pages
+**HAMLET**, short for ***HAM Local Exchange & Transport***, **is an open, any-mode microsite and messaging system for amateur radio.** Like a hamlet, a small village, each station is a little place others can visit. Your station hosts a few pages
 (news, station info, whatever you like) and a mailbox. Other hams reach it with the radio and mode they already use,
 and each mode gets the same pages at the size it can carry.
 

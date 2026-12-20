@@ -9,7 +9,7 @@ hide:
 
 # Every station is a hamlet.
 
-**HAMLET** turns your station into a small website on the air, with a notice board and a post office. Other hams visit
+**HAMLET** (*HAM Local Exchange & Transport*) turns your station into a small website on the air, with a notice board and a post office. Other hams visit
 with whatever mode they already have: APRS from a handheld, packet, JS8, VARA, PSK31. **Any mode in, any mode out.**
 No internet needed.
 
