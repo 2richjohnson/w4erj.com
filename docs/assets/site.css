@@ -53,3 +53,4 @@ body { font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .md-tabs__link { color: #d6dde5; opacity: 1; }
 .md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { color: #f2a93b; }
 .md-header__source { display: none; }
+.md-header, .md-header__title, .md-header__topic, .md-header__button { color: #f5efe3; }
