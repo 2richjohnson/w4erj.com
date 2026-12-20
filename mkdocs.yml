@@ -1,0 +1,77 @@
+site_name: W4ERJ · HAMLET
+site_url: https://w4erj.com/
+site_description: HAMLET, an open any-mode microsite and messaging system for amateur radio, by W4ERJ.
+site_author: Rich Johnson, W4ERJ
+repo_url: https://github.com/2richjohnson/w4erj.com
+repo_name: w4erj.com
+edit_uri: edit/main/docs/
+copyright: "© 2026 Rich Johnson, W4ERJ · HAMLET is MIT-licensed · 73"
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  language: en
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - navigation.path
+    - search.highlight
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+  icon:
+    edit: lucide/pencil
+
+extra_css:
+  - assets/site.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+
+plugins:
+  - search
+  - blog:
+      blog_dir: news
+      post_date_format: long
+      blog_toc: true
+  - tags
+
+nav:
+  - Home: index.md
+  - What is HAMLET:
+      - hamlet/index.md
+      - Take the tour: hamlet/tour.md
+      - Ideas in the works: hamlet/workflows.md
+  - Download: download.md
+  - Wiki:
+      - wiki/index.md
+      - Getting started: wiki/getting-started.md
+      - Install: wiki/install.md
+      - Radios: wiki/radios.md
+      - Modes: wiki/modes.md
+      - Operating: wiki/operating.md
+      - Part 97: wiki/part97.md
+  - Map: map.md
+  - News:
+      - news/index.md
+  - Projects: projects.md
+  - About: about.md
