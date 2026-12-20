@@ -1,0 +1,54 @@
+name: Staging
+
+# Every push to main builds the site and publishes the draft preview on GitHub Pages
+# (https://2richjohnson.github.io/w4erj.com/), marked noindex with a "Draft preview" banner.
+# Publishing to w4erj.com will be a separate, approval-gated job once the Bluehost side is ready.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"   # daily, so the release boxes pick up a new HAMLET release
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install zensical
+      - name: Fill release boxes from GitHub Releases and PyPI
+        run: python tools/release.py
+      - name: Staging config (preview address, noindex, banner)
+        run: |
+          sed 's|^site_url: https://w4erj.com/|site_url: https://2richjohnson.github.io/w4erj.com/|' mkdocs.yml > mkdocs.staging.yml
+          printf '\nextra:\n  staging: true\n' >> mkdocs.staging.yml
+      - run: zensical build -f mkdocs.staging.yml
+      - name: Keep search engines out
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
