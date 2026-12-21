@@ -1,0 +1,12 @@
+# HAMLET network map: only report.php and admin.php answer; map.json is public data.
+Options -Indexes
+<FilesMatch "^(lib|config)\.php$|\.(sqlite|tmp|md)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>

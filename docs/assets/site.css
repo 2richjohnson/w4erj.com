@@ -63,3 +63,29 @@ body { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .md-header__button.md-logo img { height: 1.9rem; }
 }
 .md-nav__title .md-nav__button.md-logo img { height: 3rem; }
+
+/* the network map (map.md + assets/map.js) */
+.hcounts{display:flex;gap:10px;flex-wrap:wrap;margin:.6rem 0}
+.hcount{background:#fff;border:1px solid #d8cfbf;border-radius:10px;padding:.35rem .8rem;font-size:.7rem}
+.hcount b{display:block;font-size:1.1rem}
+.hfilters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.68rem;margin-bottom:.5rem}
+.hfilters>span{font-weight:700;margin:0 .2rem 0 .5rem}
+.hchip{border:1px solid #d8cfbf;background:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;font:inherit}
+.hchip.on{background:#1d2a36;color:#f6f1e7;border-color:#1d2a36}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr}}
+#hmap{height:520px;border-radius:12px;border:1px solid #d8cfbf;z-index:0}
+@media (max-width:600px){#hmap{height:380px}}
+.hside{background:#fff;border:1px solid #d8cfbf;border-radius:12px;padding:.5rem .7rem;max-height:520px;overflow:auto}
+.hside h3{margin:.2rem 0 .4rem;font-size:.8rem}
+.hrow{display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #eee7da;padding:.4rem 0;cursor:pointer;font:inherit;font-size:.7rem;color:inherit}
+.hrow:first-child{border-top:0} .hrow .c{font-weight:700;font-family:var(--md-code-font-family)} .hrow .g{font-family:var(--md-code-font-family);color:#55606b}
+.hrow .m{grid-column:1/span 3;color:#55606b;font-size:.64rem}
+.hst{font-size:.6rem;font-weight:700;border-radius:999px;padding:0 7px;white-space:nowrap}
+.hst.up{background:#dcefe2;color:#2f8f4e} .hst.quiet{background:#f6e7cc;color:#9a6512} .hst.down{background:#e9e9e9;color:#666}
+.hnone{color:#55606b;font-size:.7rem} .herr{color:#b8483e;font-size:.7rem}
+.hlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:.64rem;color:#55606b;margin-top:.4rem}
+.hlegend .sw,.hpop .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.hpop{font-size:12.5px;line-height:1.45} .hpop .c{font-family:var(--md-code-font-family)}
+.hpop .hch{margin-top:5px;border-collapse:collapse} .hpop .hch td{padding:1px 6px 1px 0;vertical-align:top} .hpop .hch td:first-child{white-space:nowrap}
+.hpop .visit{font-family:var(--md-code-font-family);font-size:11.5px;color:#41505e;padding-bottom:4px}

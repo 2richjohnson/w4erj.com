@@ -2,3 +2,6 @@
 site/
 __pycache__/
 .cache/
+api/config.php
+api/map.json
+api/data/*.sqlite*
