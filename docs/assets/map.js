@@ -4,7 +4,7 @@
   var el = document.getElementById("hmap");
   if (!el || !window.L) return;
   var onSite = /(^|\.)w4erj\.com$/.test(location.hostname);
-  var DATA = new URLSearchParams(location.search).get("data") || (onSite ? "/api/map.json" : "https://mail.w4erj.com/api/map.json");  // mail.: straight to the server, no Cloudflare
+  var DATA = new URLSearchParams(location.search).get("data") || (onSite ? "/api/map.json" : "https://report.w4erj.com/api/map.json");  // report.: straight to the server, no Cloudflare
   var COL = {"APRS": "#8e5bb0", "JS8": "#b89200", "HF packet": "#2f8f84", "Packet": "#2f8f84", "Packet 9600": "#2f8f84",
              "VARA HF": "#2f6fb4", "VARA FM": "#2f6fb4"};
   var ST = {up: ["on the air", "#2f8f4e"], quiet: ["quiet", "#e0952a"], down: ["not heard lately", "#8b8f94"]};
