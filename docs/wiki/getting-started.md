@@ -1,6 +1,6 @@
 # Getting started
 
-*Written for HAMLET 0.4.0.*
+*Written for HAMLET 0.5.0.*
 
 The quickest way to see HAMLET is the **simulator**: it runs the whole console with pretend stations, so you can try
 every feature without a radio.

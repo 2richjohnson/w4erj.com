@@ -1,6 +1,6 @@
 # Radios
 
-*Written for HAMLET 0.4.0.*
+*Written for HAMLET 0.5.0.*
 
 HAMLET talks to your radio the way any digital-mode program does: **audio** through a sound card, **push-to-talk**,
 and, for an HF rig, optional **radio control** (CAT).

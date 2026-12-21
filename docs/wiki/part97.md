@@ -1,6 +1,6 @@
 # Part 97
 
-*Written for HAMLET 0.4.0. This is how HAMLET applies the rules, not legal advice. You remain the control operator.*
+*Written for HAMLET 0.5.0. This is how HAMLET applies the rules, not legal advice. You remain the control operator.*
 
 Every transmission HAMLET makes passes through one **compliance guard**. If the guard says no, nothing is sent.
 

@@ -11,27 +11,27 @@ hide:
     [GitHub](https://github.com/2richjohnson/hamlet/issues).
 
 <!-- release:download:start -->
-## HAMLET 0.4.0
+## HAMLET 0.5.0
 
-Released **20 December 2026**. [Release notes](https://github.com/2richjohnson/hamlet/releases/tag/v0.4.0) · [All versions](https://github.com/2richjohnson/hamlet/releases)
+Released **21 December 2026**. [Release notes](https://github.com/2richjohnson/hamlet/releases/tag/v0.5.0) · [All versions](https://github.com/2richjohnson/hamlet/releases)
 
 <div class="dl-grid" markdown>
 
 <div class="dl-card" markdown>
 ### :material-microsoft-windows: Windows
 
-[:material-microsoft-windows: Windows installer](https://github.com/2richjohnson/hamlet/releases/download/v0.4.0/HAMLET-0.4.0-windows-setup.exe){ .md-button .md-button--primary } <span class="dl-meta">HAMLET-0.4.0-windows-setup.exe · 37 MB</span>
+[:material-microsoft-windows: Windows installer](https://github.com/2richjohnson/hamlet/releases/download/v0.5.0/HAMLET-0.5.0-windows-setup.exe){ .md-button .md-button--primary } <span class="dl-meta">HAMLET-0.5.0-windows-setup.exe · 37 MB</span>
 
 Includes Direwolf and Hamlib. No administrator rights needed. [Install guide](wiki/install.md#windows)
 
-<details><summary>SHA-256</summary><code class="sha">e159d4f82fd798571d2b14413e0583f67661c76eea2595c0b942dd81abdd1757</code></details>
+<details><summary>SHA-256</summary><code class="sha">9ea70703c76ca16ac8388692825716cd0aef7ba30f311f9b2faac952df2842e4</code></details>
 </div>
 
 <div class="dl-card" markdown>
 ### :material-raspberry-pi: Raspberry Pi and Linux
 
 ```bash
-pipx install hamlet-radio==0.4.0
+pipx install hamlet-radio==0.5.0
 hamlet setup
 ```
 
@@ -42,7 +42,7 @@ From [PyPI](https://pypi.org/project/hamlet-radio/). [Install guide](wiki/instal
 ### :material-flask-outline: Try it, no radio
 
 ```bash
-pipx install hamlet-radio==0.4.0
+pipx install hamlet-radio==0.5.0
 hamlet --sim
 ```
 

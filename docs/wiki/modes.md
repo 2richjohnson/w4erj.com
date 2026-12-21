@@ -1,6 +1,6 @@
 # Modes
 
-*Written for HAMLET 0.4.0.*
+*Written for HAMLET 0.5.0.*
 
 Every mode gets the same pages, sized to what it can carry. Visitors send `?` or `MENU`, reply with a number to
 open a page, `0` for the top, and `73` to leave.

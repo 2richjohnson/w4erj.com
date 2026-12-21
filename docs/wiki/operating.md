@@ -1,6 +1,6 @@
 # Operating
 
-*Written for HAMLET 0.4.0.*
+*Written for HAMLET 0.5.0.*
 
 You run HAMLET from the **console** in a browser, on your phone or computer, on your home network.
 

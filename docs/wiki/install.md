@@ -1,6 +1,6 @@
 # Install
 
-*Written for HAMLET 0.4.0.*
+*Written for HAMLET 0.5.0.*
 
 ## Windows
 
@@ -34,10 +34,29 @@ A first-run banner walks you through your callsign and grid, then **Radios → A
 
 ### Upgrading
 
+From **0.5.0** on, the console's **Workflow** tab shows a **Software** tile (and a badge in the header) when a newer
+HAMLET is out. Click it for what's new, then run:
+
+```bash
+hamlet upgrade
+```
+
+It asks first, backs up your settings and messages, waits until nothing is transmitting and no one is connected,
+installs the new version, restarts HAMLET, checks it came back, and **puts the old version back if it didn't**.
+
+- `hamlet upgrade --check` only says whether a newer version is out.
+- `hamlet upgrade --to 0.5.0` goes back to an older version.
+
+HAMLET never installs anything by itself: you decide when the software that keys your transmitter changes.
+
+**Coming from 0.4.x or older** (one last time by hand):
+
 ```bash
 pipx upgrade hamlet-radio
 systemctl --user restart hamlet
 ```
+
+**Windows:** download the new installer and run it over your current install. It keeps your settings.
 
 ### Optional programs
 
