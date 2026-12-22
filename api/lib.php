@@ -80,7 +80,9 @@ function validate(array $r): array {
         foreach (array_slice((array) ($c['mhz'] ?? []), 0, 8) as $f) {
             if (is_numeric($f) && $f >= 0.1 && $f <= 3000) $mhz[] = round((float) $f, 4);
         }
-        $chans[] = ['mode' => $mode, 'mhz' => $mhz, 'visit' => clean_text($c['visit'] ?? '', 80)];
+        // 'on': false = configured but switched off right now (one mode per radio, HAMLET 0.6+); older reports have no flag
+        $chans[] = ['mode' => $mode, 'mhz' => $mhz, 'visit' => clean_text($c['visit'] ?? '', 80),
+                    'on' => !array_key_exists('on', $c) || !empty($c['on'])];
     }
     $live = null;
     if (is_array($r['live'] ?? null) && is_numeric($r['live']['mhz'] ?? null)) {

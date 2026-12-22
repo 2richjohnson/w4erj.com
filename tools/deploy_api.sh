@@ -14,10 +14,19 @@ if [ ! -f "$CONF" ]; then
   ( umask 077; printf "<?php return ['admin_token' => '%s'];\n" "$(python3 -c 'import secrets; print(secrets.token_hex(24))')" > "$CONF" )
   echo "made a new admin token in $CONF"
 fi
+if ! grep -q review_token "$CONF"; then  # comments-only key for W4ERJ's review page (can't touch the map)
+  python3 - "$CONF" <<'PY'
+import re, secrets, sys
+p = sys.argv[1]; s = open(p).read()
+s = s.replace("];", ", 'review_token' => '%s'];" % secrets.token_hex(24), 1)
+open(p, "w").write(s)
+PY
+  echo "added a review_token to $CONF"
+fi
 
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
 mkdir -p "$OUT/data"
-cp api/report.php api/admin.php api/lib.php api/.htaccess "$OUT/"
+cp api/report.php api/admin.php api/comment.php api/lib.php api/.htaccess "$OUT/"
 cp api/data/.htaccess "$OUT/data/"
 cp "$CONF" "$OUT/config.php"
 find "$OUT" -type d -exec chmod 755 {} +
@@ -28,10 +37,10 @@ BATCH=$(mktemp)
 {
   echo "-mkdir $DEST"
   echo "-mkdir $DEST/data"
-  for f in report.php admin.php lib.php .htaccess config.php data/.htaccess; do
+  for f in report.php admin.php comment.php lib.php .htaccess config.php data/.htaccess; do
     echo "put \"$f\" \"$DEST/$f\""
   done
-  for f in report.php admin.php lib.php .htaccess data/.htaccess; do echo "chmod 644 $DEST/$f"; done
+  for f in report.php admin.php comment.php lib.php .htaccess data/.htaccess; do echo "chmod 644 $DEST/$f"; done
   echo "chmod 600 $DEST/config.php"
 } > "$BATCH"
 if grep -v "$DEST" "$BATCH" | grep -q .; then echo "refusing: batch touches something outside $DEST" >&2; exit 1; fi

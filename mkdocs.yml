@@ -60,6 +60,7 @@ nav:
   - What is HAMLET:
       - hamlet/index.md
       - Take the tour: hamlet/tour.md
+      - Where it's heading: hamlet/ideas.md
       - Ideas in the works: hamlet/workflows.md
   - Download: download.md
   - Wiki:
@@ -74,4 +75,5 @@ nav:
   - News:
       - news/index.md
   - Projects: projects.md
+  - Comments: comments.md
   - About: about.md

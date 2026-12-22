@@ -1,6 +1,6 @@
 # Modes
 
-*Written for HAMLET 0.5.0.*
+*Written for HAMLET 0.6.0.*
 
 Every mode gets the same pages, sized to what it can carry. Visitors send `?` or `MENU`, reply with a number to
 open a page, `0` for the top, and `73` to leave.
@@ -21,7 +21,7 @@ open a page, `0` for the top, and `73` to leave.
 | `?` or `MENU` | The top menu |
 | a number | Opens that page; `0` goes back to the top |
 | `MSG text` | Leaves a message for the station's operator |
-| `MSG CALL text` | Leaves a message for any ham, held until they show up |
+| `MSG CALL text` | Leaves a message for any ham, held until they show up. From JS8Call, its own `MSG TO:CALL text` works too |
 | `R` | Reads your messages |
 | `QRV text` | Says where you can be found ("QRV 7.078 evenings") |
 | `WHERE CALL` | Asks where another ham was last heard |

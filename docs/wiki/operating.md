@@ -1,6 +1,6 @@
 # Operating
 
-*Written for HAMLET 0.5.0.*
+*Written for HAMLET 0.6.0.*
 
 You run HAMLET from the **console** in a browser, on your phone or computer, on your home network.
 
@@ -9,15 +9,15 @@ You run HAMLET from the **console** in a browser, on your phone or computer, on 
 | Tab | For |
 |---|---|
 | **Workflow** | The first screen: set up radios, pick the long-haul mode, your direct links, and a status strip. *New in 0.4.0* |
-| **Dashboard** | Channel status, the radio panel, the waterfall, recent activity |
+| **Dashboard** | Your radios: pick a radio, mode and band and press **Go**; the radio panel, a waterfall per radio, the modes running, recent activity *(new in 0.6.0)* |
 | **Heard map** | Every station your radios decode, by mode, with conversations in progress |
-| **Monitor** | Everything on the air, filtered by channel or to your own traffic |
+| **Monitor** | Everything on the air, filtered by mode or to your own traffic |
 | **Messages** | Messages for you and for others, with a choice of route |
 | **Chat** | Live chats when a visitor pages you |
 | **Operate** | Send and receive JS8 or PSK31 by hand |
 | **Terminal** | Connect out to packet and VARA stations |
 | **Site editor** | Write your pages, with a preview for every mode |
-| **Radios** | Add and change radios and channels |
+| **Radios** | One card per radio: its modes, Detect, Test CAT and Tune *(new in 0.6.0)* |
 
 ## Your pages
 

@@ -11,12 +11,14 @@ import socket
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 import pytest
 
 API = Path(__file__).resolve().parent.parent / "api"
+REVIEW = "r" * 48
 PHP = os.environ.get("PHP") or shutil.which("php") or os.path.expanduser("~/.local/php/php")
 TOKEN = "t" * 40
 
@@ -27,7 +29,7 @@ def server(tmp_path):
         pytest.skip("no php")
     root = tmp_path / "api"
     shutil.copytree(API, root)
-    (root / "config.php").write_text(f"<?php return ['admin_token' => '{TOKEN}'];\n")
+    (root / "config.php").write_text(f"<?php return ['admin_token' => '{TOKEN}', 'review_token' => '{REVIEW}'];\n")
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
     port = s.getsockname()[1]
@@ -114,7 +116,7 @@ def test_validation(server):
     assert code == 200
     h = themap(server)["hamlets"][0]
     assert h["call"] == "K4ABC" and h["grid"] == "EM84ab"
-    assert h["channels"] == [{"mode": "APRS", "mhz": [144.39], "visit": "msg K4ABC-10 ?"}]
+    assert h["channels"] == [{"mode": "APRS", "mhz": [144.39], "visit": "msg K4ABC-10 ?", "on": True}]
 
 
 def test_new_callsigns_are_rate_limited(server):
@@ -153,3 +155,64 @@ def test_stale_stations_drop_off_the_map(server):
     db.close()
     post(server, "report.php", report(call="K4NEW"))
     assert [h["call"] for h in themap(server)["hamlets"]] == ["K4NEW", "W4ERJ"]
+
+
+def test_switched_off_modes_keep_their_flag(server):
+    """HAMLET 0.6 reports "on": false for modes switched off; older reports (no flag) count as on."""
+    chans = [{"mode": "JS8", "mhz": [7.078], "visit": "", "on": True}, {"mode": "PSK31", "mhz": [7.07], "visit": "", "on": False},
+             {"mode": "APRS", "mhz": [144.39], "visit": ""}]
+    assert post(server, "report.php", report(channels=chans))[0] == 200
+    got = {c["mode"]: c["on"] for c in themap(server)["hamlets"][0]["channels"]}
+    assert got == {"JS8": True, "PSK31": False, "APRS": True}
+
+
+def form(srv, fields, js=True):
+    data = urllib.parse.urlencode({**fields, **({"js": "1"} if js else {})}).encode()
+    req = urllib.request.Request(f"http://127.0.0.1:{srv.port}/comment.php", data=data, method="POST",
+                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    try:
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=5) as r:
+            return r.status, r.headers, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read()
+
+
+def comments(srv, token=REVIEW, status="new"):
+    return post(srv, "admin.php", {"token": token, "action": "comments", "status": status})
+
+
+def test_comment_box(server):
+    old = int(time.time()) - 60
+    code, _, body = form(server, {"call": "w4abc", "name": "Al", "topic": "cross-mode", "text": "CALL first is great.\nMore please.", "t": old})
+    assert code == 200 and json.loads(body)["ok"]
+    code, r = comments(server)
+    c = r["comments"][0]
+    assert (c["call"], c["topic"], c["text"], c["status"]) == ("W4ABC", "cross-mode", "CALL first is great.\nMore please.", "new")
+    assert "who" not in c                                                            # the hashed address stays on the server
+    # a plain form (no JavaScript) gets sent back to the page
+    code, h, _ = form(server, {"text": "No callsign yet, just interested.", "t": old, "back": "/preview/comments/"}, js=False)
+    assert code == 303 and h["Location"] == "/preview/comments/?sent=1#form"
+    code, h, _ = form(server, {"text": "x", "back": "https://evil.example/"}, js=False)
+    assert code == 303 and h["Location"].startswith("/comments/?error=")
+    # refusals
+    assert form(server, {"call": "NOTACALL1", "text": "hello there everyone", "t": old})[0] == 400
+    assert form(server, {"text": "short", "t": old})[0] == 400
+    assert form(server, {"text": "a robot filled this in", "t": int(time.time())})[0] == 400
+    code, _, body = form(server, {"text": "spam spam spam spam", "website": "http://x", "t": old})
+    assert code == 200 and len(comments(server)[1]["comments"]) == 2              # honeypot: quietly dropped
+    # review: mark done, delete; the review token can't touch the map
+    cid = comments(server)[1]["comments"][0]["id"]
+    assert post(server, "admin.php", {"token": REVIEW, "action": "comment_status", "id": cid, "status": "done"})[1]["changed"] == 1
+    assert [x["status"] for x in comments(server, status="all")[1]["comments"]] == ["done", "new"]
+    assert post(server, "admin.php", {"token": REVIEW, "action": "list"})[0] == 403
+    assert post(server, "admin.php", {"token": "x" * 48, "action": "comments"})[0] == 403
+    assert comments(server, token=TOKEN)[0] == 200
+
+
+def test_comment_rate_limit(server):
+    old = int(time.time()) - 60
+    codes = [form(server, {"text": f"comment number {i} here", "t": old})[0] for i in range(6)]
+    assert codes == [200] * 5 + [429]

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Comments review · W4ERJ</title>
+<style>
+body{margin:0;background:#f5f0e6;color:#1f2a36;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#1f2a36;color:#f5f0e6;padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px} main{max-width:900px;margin:0 auto;padding:16px}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid #cfc8b8;border-radius:8px;background:#fffdf8}
+button{cursor:pointer;background:#c98a3b;color:#fff;border-color:#c98a3b;font-weight:600} button.plain{background:#fffdf8;color:#1f2a36;border-color:#cfc8b8}
+.c{background:#fff;border:1px solid #d8d2c4;border-radius:12px;padding:12px 14px;margin:12px 0}
+.c.done{opacity:.6} .meta{font-size:13px;color:#6b7782;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta b{color:#1f2a36} .tag{background:#efe6d3;border-radius:999px;padding:1px 9px;font-size:12px}
+.t{white-space:pre-wrap;margin:8px 0} .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center} .muted{color:#6b7782}
+</style></head><body>
+<header><b>W4ERJ · comments review</b><span class="muted" id="counts"></span></header>
+<main>
+  <div class="row" id="login"><input id="tok" type="password" placeholder="review key" size="40" autocomplete="current-password">
+    <button onclick="save()">Open</button><span class="muted">The key stays in this browser only.</span></div>
+  <div class="row" id="bar" style="display:none">Show <select id="st" onchange="load()"><option value="new">New</option><option value="done">Done</option><option value="all">All</option></select>
+    <button class="plain" onclick="load()">↻ Refresh</button><button class="plain" onclick="localStorage.removeItem('w4erjReview');location.reload()">Forget key</button></div>
+  <div id="list"></div>
+</main>
+<script>
+var API = /(^|\.)w4erj\.com$/.test(location.hostname) ? "/api/admin.php" : "https://report.w4erj.com/api/admin.php";
+var TOPIC = {"general":"HAMLET in general","cross-mode":"Cross-mode","calls-messages":"Messages and calls","radios-setup":"Radios and setup","map":"The map","website":"Website","other":"Other"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function key(){return localStorage.getItem("w4erjReview")||"";}
+function call(body){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({token:key()},body))}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j;});});}
+function save(){localStorage.setItem("w4erjReview",document.getElementById("tok").value.trim());load();}
+function load(){
+  if(!key())return;
+  call({action:"comments",status:document.getElementById("st").value}).then(function(d){
+    document.getElementById("login").style.display="none";document.getElementById("bar").style.display="";
+    var c=d.counts||{};document.getElementById("counts").textContent=(c["new"]||0)+" new · "+(c.done||0)+" done";
+    document.getElementById("list").innerHTML=d.comments.map(function(x){
+      return '<div class="c '+x.status+'"><div class="meta"><b>'+esc(x.call||"(no call)")+'</b>'+(x.name?esc(x.name):"")+'<span class="tag">'+esc(TOPIC[x.topic]||x.topic)+'</span><span>'+new Date(x.at*1000).toLocaleString()+'</span></div>'
+        +'<div class="t">'+esc(x.text)+'</div>'+(x.contact?'<div class="meta">Reach: '+esc(x.contact)+'</div>':"")
+        +'<div class="row" style="margin-top:8px">'+(x.status==="new"?'<button onclick="mark('+x.id+',\'done\')">Mark done</button>':'<button class="plain" onclick="mark('+x.id+',\'new\')">Back to new</button>')
+        +'<button class="plain" onclick="if(confirm(\'Delete this comment?\'))mark('+x.id+',\'deleted\')">Delete</button></div></div>';}).join("")||'<p class="muted">Nothing here.</p>';
+  }).catch(function(e){document.getElementById("list").innerHTML='<p class="muted">'+(String(e.message)==="no"?"That key didn't work.":esc(e.message))+'</p>';document.getElementById("login").style.display="";});
+}
+function mark(id,s){call({action:"comment_status",id:id,status:s}).then(load);}
+load();
+</script></body></html>

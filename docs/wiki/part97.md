@@ -14,7 +14,7 @@ Every transmission HAMLET makes passes through one **compliance guard**. If the 
 - **Replies are different.** Outside those sub-bands, HAMLET may still *answer* a station that called it, using a
   signal no wider than 500 Hz (§97.221(c)). That's how JS8, VARA 500 and PSK31 answer while you're away.
 - **The radio's real frequency.** With radio control, HAMLET reads the rig's actual frequency and sideband before
-  transmitting, and refuses if it's not on the channel.
+  transmitting, and refuses if it's not on the mode's frequency.
 
 ## Quiet by default
 

@@ -35,6 +35,8 @@ In the HAMLET console (**0.6.0 or later**): **Workflow → Network map → Show 
   visitors can use, and what they should send. Nothing else: no street address, messages or logs.
 - Your dot sits in the middle of your **grid square** (4 characters, about 70 × 100 miles, unless you choose 6).
 - Your hamlet reports every 10 minutes and when you change mode or band. Untick the box and the dot goes away.
+- **The Mode filter shows the hamlets on that mode right now.** A hamlet runs one mode per radio, so one that has PSK31
+  set up but is on packet at the moment shows under Packet, not PSK31. Its popup lists the other modes as "off right now".
 - The first report gives your station a secret key, so nobody else can report as you. If someone has taken your
   callsign, or you lost your key, [contact W4ERJ](about.md).
 - Nothing on the air depends on the map. A hamlet without internet just has no dot.

@@ -1,4 +1,4 @@
-# HAMLET network map: only report.php and admin.php answer; map.json is public data.
+# HAMLET network map + comments: report.php, admin.php and comment.php answer; map.json is public data.
 Options -Indexes
 <FilesMatch "^(lib|config)\.php$|\.(sqlite|tmp|md)$">
   Require all denied

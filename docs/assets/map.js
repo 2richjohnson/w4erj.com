@@ -24,6 +24,7 @@
     return s < 90 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 172800 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " days ago";
   }
   function col(m) { return COL[m] || "#55606b"; }
+  function onNow(h) { return (h.channels || []).filter(function (c) { return c.on !== false; }); }  // reports before 0.6 have no "on"
   function mhz(list) { return (list || []).map(function (f) { return (+f).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""); }).join(", "); }
 
   var map = L.map(el, {scrollWheelZoom: false, worldCopyJump: true}).setView([38, -90], 4);
@@ -36,13 +37,16 @@
       + '<br><span class="hst ' + s + '">' + ST[s][0] + "</span> " + ago(h.last_seen)
       + (h.live && s === "up" ? "<br>Radio on <b>" + esc(h.live.mode) + " " + mhz([h.live.mhz]) + "</b>" : "")
       + (h.listen_only ? "<br><i>Listening only (not transmitting yet)</i>" : "")
-      + '<table class="hch">' + (h.channels || []).map(function (c) {
+      + '<table class="hch">' + onNow(h).map(function (c) {
           return '<tr><td><span class="sw" style="background:' + col(c.mode) + '"></span>' + esc(c.mode) + "</td><td>" + esc(mhz(c.mhz))
             + "</td></tr>" + (c.visit ? '<tr><td></td><td class="visit">send: ' + esc(c.visit) + "</td></tr>" : "");
-        }).join("") + "</table></div>";
+        }).join("") + "</table>"
+      + ((h.channels || []).some(function (c) { return c.on === false; })
+          ? '<div class="hoff">Also set up, off right now: ' + (h.channels || []).filter(function (c) { return c.on === false; }).map(function (c) { return esc(c.mode); }).join(", ") + "</div>" : "")
+      + "</div>";
   }
   function shown(h) {
-    return (F.mode === "All" || (h.channels || []).some(function (c) { return c.mode === F.mode; })) && (F.status === "All" || status(h) === F.status);
+    return (F.mode === "All" || onNow(h).some(function (c) { return c.mode === F.mode; })) && (F.status === "All" || status(h) === F.status);
   }
   function render() {
     layer.clearLayers(); marks = {};
@@ -52,7 +56,7 @@
       var s = status(h);
       marks[h.call] = L.circleMarker(ll, {radius: 9, color: "#fff", weight: 2, fillColor: ST[s][1], fillOpacity: 0.95}).bindPopup(popup(h), {autoPanPaddingTopLeft: [20, 70], maxWidth: 340}).addTo(layer);
       rows += '<button class="hrow" data-c="' + esc(h.call) + '"><span class="c">' + esc(h.call) + '</span><span class="g">' + esc(h.grid)
-        + '</span><span class="hst ' + s + '">' + ST[s][0] + '</span><span class="m">' + (h.channels || []).map(function (c) { return esc(c.mode); }).join(" · ")
+        + '</span><span class="hst ' + s + '">' + ST[s][0] + '</span><span class="m">' + onNow(h).map(function (c) { return esc(c.mode); }).join(" · ")
         + " · " + ago(h.last_seen) + "</span></button>";
     });
     document.getElementById("hlist").innerHTML = rows || (H.length ? '<p class="hnone">No stations match these filters.</p>'
@@ -61,7 +65,8 @@
       b.onclick = function () { var m = marks[b.dataset.c]; map.setView(m.getLatLng(), Math.max(map.getZoom(), 6)); m.openPopup(); };
     });
     var n = function (s) { return H.filter(function (h) { return status(h) === s; }).length; };
-    var modes = {}; H.forEach(function (h) { (h.channels || []).forEach(function (c) { modes[c.mode] = 1; }); });
+    var modes = {}; H.forEach(function (h) { onNow(h).forEach(function (c) { modes[c.mode] = 1; }); });
+    if (F.mode !== "All") modes[F.mode] = 1;  // keep the chosen chip even if nobody's on it right now
     document.getElementById("hcounts").innerHTML = '<div class="hcount"><b>' + n("up") + "</b>on the air now</div>"
       + '<div class="hcount"><b>' + H.length + "</b>hamlets on the map</div>" + '<div class="hcount"><b>' + Object.keys(modes).length + "</b>modes</div>";
     chips(Object.keys(modes).sort());

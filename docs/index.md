@@ -25,9 +25,9 @@ No internet needed.
 <div class="release" markdown>
 <span class="rel-tag">Latest release</span>
 
-**HAMLET 0.5.1** · 21 December 2026 · *early preview*
+**HAMLET 0.6.0** · 22 December 2026 · *early preview*
 
-[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.5.1){ .md-button }
+[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.0){ .md-button }
 </div>
 <!-- release:home:end -->
 
@@ -51,21 +51,25 @@ From Johnston, South Carolina (EM93). Send `?` or `MENU` and reply with a number
 | **HF packet** | `C W4ERJ-7`, 14.105 LSB (Net 105) |
 | **VARA HF** | Connect to `W4ERJ`, 7.105 or 14.105 USB |
 
-<small>The HF radio is on one of these at a time. More in the [Modes](wiki/modes.md) page.</small>
+<small>The HF radio is on one of these at a time: the [map](map.md) shows which. More in the [Modes](wiki/modes.md) page.</small>
 </div>
 
 <div markdown>
 ### News
 
+- **[HAMLET 0.6.0: radio first, and a map](news/posts/hamlet-0-6-0.md)**<br><small>22 December 2026</small>
 - **[HAMLET 0.5.0: easy upgrades](news/posts/hamlet-0-5-0.md)**<br><small>21 December 2026</small>
 - **[HAMLET 0.4.0: a Workflow screen and Winlink](news/posts/hamlet-0-4-0.md)**<br><small>20 December 2026</small>
-- **[HAMLET 0.3.0: an early preview](news/posts/hamlet-0-3-0.md)**<br><small>20 December 2026</small>
 
 [All news](news/index.md)
 
 ### On the air
 
-A map of hamlets on the air is [coming](map.md).
+See which hamlets are on the air, and on which modes, on the [map](map.md).
+
+### Have a say
+
+HAMLET is still taking shape. Read [where it's heading](hamlet/ideas.md) and [leave a comment](comments.md).
 </div>
 
 </div>

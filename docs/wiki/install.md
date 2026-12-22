@@ -1,6 +1,6 @@
 # Install
 
-*Written for HAMLET 0.5.0.*
+*Written for HAMLET 0.6.0.*
 
 ## Windows
 
@@ -61,11 +61,11 @@ systemctl --user restart hamlet
 
 ### Optional programs
 
-HAMLET uses these if you add a channel for them:
+HAMLET uses these if you add a mode for them:
 
 | For | Program |
 |---|---|
-| JS8 | JS8Call, or JF8Call (runs without a screen) |
+| JS8 | JS8Call, or JF8Call (runs without a screen; from 0.6.0 `hamlet install jf8call` builds it for you) |
 | VARA HF | VARA, or XARA on a Raspberry Pi |
 | PSK31 and other keyboard modes | fldigi |
 
