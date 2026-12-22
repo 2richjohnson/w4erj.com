@@ -51,8 +51,19 @@
   function render() {
     layer.clearLayers(); marks = {};
     var rows = "", order = {up: 0, quiet: 1, down: 2};
+    // hamlets in the same grid square share one spot: spread them on a small ring (in screen pixels, so it works at any zoom)
+    var spot = {}, idx = {};
+    H.forEach(function (h) { var ll = grid2ll(h.grid); if (ll && shown(h)) { var k = ll.join(","); spot[k] = (spot[k] || []).concat([h.call]); } });
+    Object.keys(spot).forEach(function (k) { spot[k].sort().forEach(function (c, i) { idx[c] = [i, spot[k].length]; }); });
+    function place(ll, call) {
+      var n = idx[call][1]; if (n < 2) return ll;
+      var a = 2 * Math.PI * idx[call][0] / n - Math.PI / 2, r = n < 7 ? 13 : 20;
+      var p = map.project(ll, map.getZoom()).add([r * Math.cos(a), r * Math.sin(a)]);
+      return map.unproject(p, map.getZoom());
+    }
     H.slice().sort(function (a, b) { return order[status(a)] - order[status(b)] || a.call.localeCompare(b.call); }).forEach(function (h) {
       var ll = grid2ll(h.grid); if (!ll || !shown(h)) return;
+      ll = place(ll, h.call);
       var s = status(h);
       marks[h.call] = L.circleMarker(ll, {radius: 9, color: "#fff", weight: 2, fillColor: ST[s][1], fillOpacity: 0.95}).bindPopup(popup(h), {autoPanPaddingTopLeft: [20, 70], maxWidth: 340}).addTo(layer);
       rows += '<button class="hrow" data-c="' + esc(h.call) + '"><span class="c">' + esc(h.call) + '</span><span class="g">' + esc(h.grid)
@@ -62,7 +73,7 @@
     document.getElementById("hlist").innerHTML = rows || (H.length ? '<p class="hnone">No stations match these filters.</p>'
       : '<p class="hnone">No hamlets have reported yet. <b>Be the first:</b> see how to join below.</p>');
     document.querySelectorAll(".hrow").forEach(function (b) {
-      b.onclick = function () { var m = marks[b.dataset.c]; map.setView(m.getLatLng(), Math.max(map.getZoom(), 6)); m.openPopup(); };
+      b.onclick = function () { var c = b.dataset.c, m = marks[c]; m.openPopup(); map.setView(m.getLatLng(), Math.max(map.getZoom(), 6)); };
     });
     var n = function (s) { return H.filter(function (h) { return status(h) === s; }).length; };
     var modes = {}; H.forEach(function (h) { onNow(h).forEach(function (c) { modes[c.mode] = 1; }); });
@@ -77,6 +88,12 @@
       + "<span>Status</span>" + b("status", "All") + b("status", "up", "on the air") + b("status", "quiet", "quiet") + b("status", "down", "not heard lately");
     document.querySelectorAll(".hchip").forEach(function (c) { c.onclick = function () { F[c.dataset.k] = c.dataset.x; render(); }; });
   }
+  map.on("zoomend", function () {  // re-spread shared spots; keep an open popup open
+    if (!H.length) return;
+    var open = Object.keys(marks).filter(function (c) { return marks[c].isPopupOpen(); })[0];
+    render();
+    if (open && marks[open]) marks[open].openPopup();
+  });
   function load() {
     fetch(DATA, {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) { NOW = d.now || Date.now() / 1000; H = d.hamlets || []; document.getElementById("herr").textContent = ""; render(); })
