@@ -46,7 +46,7 @@ call doesn't go through. **The rule to remember: talk to the hamlet, say who, sa
 | reach W4C now | `CALL W4C` | **planned** |
 | finish | `73` | built |
 
-The same words on every mode; only the way you address the hamlet changes:
+The same words on every mode; only the way you address the hamlet changes (full guide: [Visiting a hamlet](../wiki/visiting.md)):
 
 | Mode | W4A sends |
 |---|---|
