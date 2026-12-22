@@ -93,6 +93,29 @@ An HF radio can only be on one frequency, so a one-radio hamlet can't hear every
 - **Cheap ways to add a mode**, such as a VHF handheld with an AIOC or Digirig cable, a small SDR as a second ear, or a
   small QRP digital radio kept on JS8: a page of suggestions is planned.
 
+## Any radio, not just a digital one *(ideas)*
+
+A hamlet should be reachable from whatever radio a ham has in his hand. Two ideas on the list, neither built yet:
+
+- **Touch tone from any HT.** Key in your callsign and a short code on the keypad, and the hamlet answers in a
+  synthesized voice or in CW. Callsigns use the existing **APRStt** scheme by Bob Bruninga, WB4APR: each letter is its
+  key plus A, B, C or D for its place on that key, so W is `9A`. It's the same few words as everywhere else:
+
+    | Keys | Meaning |
+    |---|---|
+    | `*` callsign `#` | this is me |
+    | `1#` | any mail for me? (read out) |
+    | `2` callsign `#` | WHERE: when and on what mode he was last heard |
+    | `3#` | CHAT: page the operator |
+    | `4` callsign `#` number | leave a canned message (1 "call me", 2 "QRV on this frequency", 3 "73"…) |
+    | `0#` | the menu, spoken |
+
+    A ham without APRS could leave W4C a "call me", and W4C could get it on JS8. Voice and CW replies aren't data,
+    so on simplex this would only run **while the operator is at the station**. Unattended, it belongs on a repeater
+    whose owner wants it.
+- **Bluetooth and hardware TNCs.** Radios with a built-in TNC, such as the Kenwood TH-D74 and TH-D75, Bluetooth TNCs like
+  the Mobilinkd, and USB TNCs like the NinoTNC, plugged straight into HAMLET for APRS and packet, with no sound card.
+
 ## Tell us what you think
 
 These are ideas, not promises. If you'd use them, or think they won't work, [leave a comment](../comments.md).
