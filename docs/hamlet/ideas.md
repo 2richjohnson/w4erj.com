@@ -10,7 +10,7 @@ hide:
 
 !!! note "What's built and what isn't"
     Everything on this page is **an idea or a plan** unless it says *built*. The commands `?`, `WHERE`, `MSG` and `R`
-    work today, on every mode a hamlet runs. A first version of `CALL` is **in testing** at W4ERJ (next release);
+    work today, on every mode a hamlet runs. A first version of `CALL` is **new in 0.6.1**;
     the hamlet-to-hamlet parts below are **not built yet**.
 
 ## What a hamlet is for

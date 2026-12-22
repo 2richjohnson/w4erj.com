@@ -25,9 +25,9 @@ No internet needed.
 <div class="release" markdown>
 <span class="rel-tag">Latest release</span>
 
-**HAMLET 0.6.0** · 22 December 2026 · *early preview*
+**HAMLET 0.6.1** · 22 December 2026 · *early preview*
 
-[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.0){ .md-button }
+[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.1){ .md-button }
 </div>
 <!-- release:home:end -->
 

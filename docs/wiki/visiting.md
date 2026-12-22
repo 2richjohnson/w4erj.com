@@ -20,7 +20,7 @@ W4ERJ's hamlet. Other hamlets use their own calls.
 | `QRV text` | says where you can be found, e.g. `QRV 7.078 evenings` | |
 | `CHAT` | pages the operator for a live chat | |
 | `73` | leaves (`B` also works on packet) | |
-| `CALL W4C` | asks the hamlet to reach W4C for you, live | **new: in testing at W4ERJ, in the next release** |
+| `CALL W4C` | asks the hamlet to reach W4C for you, live | **new in 0.6.1** |
 
 ## Mode by mode
 
@@ -84,7 +84,7 @@ W4ERJ's hamlet. Other hamlets use their own calls.
 
 ## Calling a station through a hamlet *(in testing)*
 
-`CALL W4C` asks the hamlet to reach W4C for you. It's running at W4ERJ now and comes in the next HAMLET release.
+`CALL W4C` asks the hamlet to reach W4C for you. It came in HAMLET 0.6.1 and is still new: tell us how it goes.
 
 1. **The hamlet answers right away** with what it knows: `Looking for W4C: heard 12 min ago on APRS 144.390. Asking him, stand by.`
 2. **If W4C can be asked,** the hamlet sends him: `W4A (JS8 7.078) wants you via W4ERJ. Y, N or SKED <when>?`
