@@ -5,6 +5,8 @@
 {% endblock %}
 {% block announce %}
   {% if config.extra.staging %}<strong>Draft preview</strong> of w4erj.com. Not published yet. &nbsp;·&nbsp; {% endif %}
+  {% if config.extra.devmode %}<span class="devmode"><strong>In development:</strong> HAMLET and this site are early.
+  Look around and <a href="{{ base_url }}/comments/">tell us what you think</a>.</span> &nbsp;·&nbsp; {% endif %}
   <span class="onair"><svg class="onair-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g fill="none" stroke="#f2a93b" stroke-width="2" stroke-linecap="round"><line x1="12" y1="9" x2="12" y2="22"/><path d="M8 7a5 5 0 0 1 8 0"/><path d="M5 4a9 9 0 0 1 14 0"/></g><circle cx="12" cy="9" r="1.8" fill="#f2a93b"/></svg> <strong>On the air?</strong> <span class="onair-how">Send <code>?</code> to a hamlet from the radio you have:
   APRS message <code>W4ERJ-10</code> · JS8 <code>W4ERJ MENU</code> · packet <code>C W4ERJ-7</code>.</span>
   <a href="{{ base_url }}/wiki/visiting/">How to visit a hamlet →</a></span>
