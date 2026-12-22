@@ -113,6 +113,9 @@ A hamlet should be reachable from whatever radio a ham has in his hand. Two idea
     A ham without APRS could leave W4C a "call me", and W4C could get it on JS8. Voice and CW replies aren't data,
     so on simplex this would only run **while the operator is at the station**. Unattended, it belongs on a repeater
     whose owner wants it.
+- **Show up on APRS radio screens.** Following WB4APR's Local Info Initiative, a hamlet would send itself as an APRS
+  object ("W4ERJ hamlet: JS8 7.078, msg ? to W4ERJ-10"), so every APRS radio in range lists it, and some can tune to it
+  from the screen. Quiet and local: only from the hamlet's own area, at a slow rate.
 - **Bluetooth and hardware TNCs.** Radios with a built-in TNC, such as the Kenwood TH-D74 and TH-D75, Bluetooth TNCs like
   the Mobilinkd, and USB TNCs like the NinoTNC, plugged straight into HAMLET for APRS and packet, with no sound card.
 

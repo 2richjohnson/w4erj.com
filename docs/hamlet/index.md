@@ -29,6 +29,18 @@ it and hands it over on whatever mode the other ham shows up on.
 HAMLET runs on a Raspberry Pi or a Windows PC next to your radio. You manage it from a browser on your phone or
 computer. It drives programs hams already trust (Direwolf, Hamlib, JS8, VARA, fldigi) rather than replacing them.
 
+## Where the idea comes from
+
+> *"Anytime, anywhere using any device, any ham can send a text message to any other ham by callsign alone."*
+>
+> Bob Bruninga, WB4APR (SK), inventor of APRS, in his
+> [Universal Ham Radio Text Messaging Initiative](https://aprs.org/aprs-messaging.html)
+
+Bob counted some 26 separate texting systems hams already had, and asked for software to tie them together. HAMLET
+is one try at that, with a twist: he saw the APRS internet system as the backbone, and HAMLET tries to do it radio to
+radio first. Several of his other ideas are on our list: [APRStt touch tone](ideas.md#any-radio-not-just-a-digital-one-ideas)
+for any HT, and his Local Info Initiative (a hamlet showing up as an object on APRS radio screens).
+
 ## The principles
 
 - **People first.** The network introduces hams and then gets out of the way. Messages are the fallback, not the goal.

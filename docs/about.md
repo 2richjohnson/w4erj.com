@@ -13,6 +13,9 @@ HAMLET started as a question: what if every station could host a small website, 
 visitor already has, with no internet in the way? It's built to connect the systems hams already use (APRS, packet,
 Winlink, JS8, VARA, fldigi) rather than replace any of them.
 
+The goal isn't new. Bob Bruninga, WB4APR, who invented APRS, put it best: *"Anytime, anywhere using any device, any ham
+can send a text message to any other ham by callsign alone."* ([more](hamlet/index.md#where-the-idea-comes-from))
+
 ## Get in touch
 
 - On the air: see [Visit W4ERJ now](index.md) on the home page.
