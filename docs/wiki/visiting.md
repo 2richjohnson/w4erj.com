@@ -8,6 +8,8 @@ W4ERJ's hamlet. Other hamlets use their own calls.
 
 ## The words
 
+![The words: ?, MSG, R, WHERE, QRV, CHAT, 73, and CALL (planned), with how to reach a hamlet on APRS, JS8, packet, VARA and PSK31](../assets/ideas/the-words.svg){ .wide-art }
+
 | Send | Does | |
 |---|---|---|
 | `?` or `MENU` | the menu (then a number opens a page, `0` goes back to the top) | |

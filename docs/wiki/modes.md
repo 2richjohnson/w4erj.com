@@ -16,6 +16,10 @@ open a page, `0` for the top, and `73` to leave.
 
 ## Commands everywhere
 
+![The words: ?, MSG, R, WHERE, QRV, CHAT, 73, and CALL (planned)](../assets/ideas/the-words.svg){ .wide-art }
+
+Mode by mode, with examples: [Visiting a hamlet](visiting.md).
+
 | Send | Does |
 |---|---|
 | `?` or `MENU` | The top menu |

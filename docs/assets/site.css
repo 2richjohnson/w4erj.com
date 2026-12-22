@@ -101,3 +101,11 @@ body { font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .cbox .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 .cbox button{margin-top:.4rem}
 .cmsg{margin-left:.8rem;font-size:.75rem} .cmsg.ok{color:#2f8f4e;font-weight:600} .cmsg.bad{color:#b3412e;font-weight:600}
+
+/* "On the air?" strip on every page (overrides/main.html announce block) */
+.md-banner{background:#2a3847;color:#f5efe3}
+.md-banner .md-banner__inner{margin:.35rem auto;font-size:.72rem}
+.md-banner code{background:#1f2a36;color:#f2a93b;padding:0 .3em;border-radius:4px}
+.md-banner a{color:#f2a93b;font-weight:600;white-space:nowrap}
+@media (max-width:700px){.md-banner .onair-how{display:none}}
+.md-banner .onair-ico{vertical-align:-2px;margin-right:2px}

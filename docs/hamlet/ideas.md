@@ -37,6 +37,8 @@ call doesn't go through. **The rule to remember: talk to the hamlet, say who, sa
 
 ![W4A on any mode asks hamlet W4B for W4C: MSG is stored and W4C is told when he's heard; CALL and hamlet-to-hamlet steps are planned](../assets/ideas/crossmode-msg.svg){ .wide-art }
 
+![The words](../assets/ideas/the-words.svg){ .wide-art }
+
 | W4A wants to… | Sends to the hamlet | |
 |---|---|---|
 | see what the hamlet can do | `?` | built |

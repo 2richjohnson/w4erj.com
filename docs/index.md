@@ -13,7 +13,7 @@ hide:
 with whatever mode they already have: APRS from a handheld, packet, JS8, VARA, PSK31. **Any mode in, any mode out.**
 No internet needed.
 
-[What is HAMLET?](hamlet/index.md){ .md-button .md-button--primary } [Take the tour](hamlet/tour.md){ .md-button } [Watch the 2-minute demo](explore/demo/){ .md-button }
+[What is HAMLET?](hamlet/index.md){ .md-button .md-button--primary } [How to visit a hamlet](wiki/visiting.md){ .md-button } [Take the tour](hamlet/tour.md){ .md-button } [Watch the 2-minute demo](explore/demo/){ .md-button }
 </div>
 
 ![Send in one mode, read in another: APRS, JS8, VARA, packet and CW stations all meet at W4ERJ's hamlet](assets/art/home.svg){ .wide-art }
@@ -42,7 +42,7 @@ No internet needed.
 <div markdown>
 ### Visit W4ERJ now
 
-From Johnston, South Carolina (EM93). Send `?` or `MENU` and reply with a number.
+From Johnston, South Carolina (EM93). Send `?` or `MENU` and reply with a number. [All the words, mode by mode](wiki/visiting.md).
 
 | Mode | How |
 |---|---|
