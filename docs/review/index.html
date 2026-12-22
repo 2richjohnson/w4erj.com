@@ -21,7 +21,7 @@ button{cursor:pointer;background:#c98a3b;color:#fff;border-color:#c98a3b;font-we
   <div id="list"></div>
 </main>
 <script>
-var API = /(^|\.)w4erj\.com$/.test(location.hostname) ? "/api/admin.php" : "https://report.w4erj.com/api/admin.php";
+var API = "https://report.w4erj.com/api/admin.php";  // straight to the server, not through Cloudflare
 var TOPIC = {"general":"HAMLET in general","cross-mode":"Cross-mode","calls-messages":"Messages and calls","radios-setup":"Radios and setup","map":"The map","website":"Website","other":"Other"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function key(){return localStorage.getItem("w4erjReview")||"";}

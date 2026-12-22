@@ -12,7 +12,7 @@ Read [where HAMLET is heading](hamlet/ideas.md) first, if you like, then leave a
 
 <div class="cbox" id="form">
 
-<form id="cform" method="post" action="/api/comment.php">
+<form id="cform" method="post" action="https://report.w4erj.com/api/comment.php">
   <div class="crow">
     <label>Callsign <small>(optional)</small><input name="call" maxlength="12" autocomplete="off" placeholder="W4ABC"></label>
     <label>Name <small>(optional)</small><input name="name" maxlength="60" placeholder="first name is fine"></label>

@@ -7,6 +7,13 @@
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 
+header('Access-Control-Allow-Origin: *');  // the review page lives on w4erj.com; this answers on report.w4erj.com
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    header('Access-Control-Allow-Methods: POST');
+    header('Access-Control-Allow-Headers: Content-Type');
+    http_response_code(204);
+    exit;
+}
 $tok = (string) (cfg()['admin_token'] ?? '');
 $rtok = (string) (cfg()['review_token'] ?? '');
 $r = json_decode((string) file_get_contents('php://input', false, null, 0, MAX_BODY), true);

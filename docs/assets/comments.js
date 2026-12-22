@@ -3,8 +3,7 @@
   "use strict";
   var f = document.getElementById("cform");
   if (!f) return;
-  var onSite = /(^|\.)w4erj\.com$/.test(location.hostname);
-  var URL_ = onSite ? "/api/comment.php" : "https://report.w4erj.com/api/comment.php";  // GitHub staging copy: straight to the server
+  var URL_ = "https://report.w4erj.com/api/comment.php";  // straight to the server: Cloudflare challenges posts to w4erj.com
   f.action = URL_;
   document.getElementById("ct").value = Math.floor(Date.now() / 1000);
   document.getElementById("cback").value = location.pathname;
