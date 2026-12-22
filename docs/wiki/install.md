@@ -23,6 +23,7 @@ On Raspberry Pi OS, Debian or Ubuntu:
 ```bash
 sudo apt install direwolf libhamlib-utils pipx
 pipx install hamlet-radio        # the package is hamlet-radio; the command is hamlet
+pipx ensurepath && source ~/.bashrc   # first time only: lets the shell find the hamlet command
 hamlet setup                     # config and background services; prints anything that needs sudo
 ```
 
