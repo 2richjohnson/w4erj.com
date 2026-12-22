@@ -8,7 +8,7 @@ W4ERJ's hamlet. Other hamlets use their own calls.
 
 ## The words
 
-![The words: ?, MSG, R, WHERE, QRV, CHAT, 73, and CALL (planned), with how to reach a hamlet on APRS, JS8, packet, VARA and PSK31](../assets/ideas/the-words.svg){ .wide-art }
+![The words: ?, MSG, R, WHERE, QRV, CHAT, 73, and CALL (in testing), with how to reach a hamlet on APRS, JS8, packet, VARA and PSK31](../assets/ideas/the-words.svg){ .wide-art }
 
 | Send | Does | |
 |---|---|---|
@@ -20,7 +20,7 @@ W4ERJ's hamlet. Other hamlets use their own calls.
 | `QRV text` | says where you can be found, e.g. `QRV 7.078 evenings` | |
 | `CHAT` | pages the operator for a live chat | |
 | `73` | leaves (`B` also works on packet) | |
-| `CALL W4C` | asks the hamlet to reach W4C for you, live | **planned, not built yet** |
+| `CALL W4C` | asks the hamlet to reach W4C for you, live | **new: in testing at W4ERJ, in the next release** |
 
 ## Mode by mode
 
@@ -82,9 +82,19 @@ W4ERJ's hamlet. Other hamlets use their own calls.
     A hamlet's HF radio is on **one mode at a time**. Check the [map](../map.md) or W4ERJ's home page for the mode it's
     on now. Its APRS and VHF packet doors are usually always open.
 
-## Calling a station through a hamlet *(planned)*
+## Calling a station through a hamlet *(in testing)*
 
-`CALL W4C` is the next big piece: an operator-assisted call. The hamlet answers right away with what it knows
-("W4C heard 12 min ago on APRS, asking, stand by"), asks W4C `Y / N / SKED` on a mode it may legally use, and if he
-doesn't answer, offers to take a message. Until it's built, use `WHERE W4C` to find him, then `MSG W4C …`. See
-[Where HAMLET is heading](../hamlet/ideas.md), and tell us what you think on the [comments page](../comments.md).
+`CALL W4C` asks the hamlet to reach W4C for you. It's running at W4ERJ now and comes in the next HAMLET release.
+
+1. **The hamlet answers right away** with what it knows: `Looking for W4C: heard 12 min ago on APRS 144.390. Asking him, stand by.`
+2. **If W4C can be asked,** the hamlet sends him: `W4A (JS8 7.078) wants you via W4ERJ. Y, N or SKED <when>?`
+   It asks over APRS first, or into his session if he's connected, or on JS8 or PSK31 when the rules allow the
+   hamlet to start a transmission there (on most HF frequencies that means its operator is at the keyboard).
+3. **W4C answers** `Y`, `N` or `SKED 2100Z 7.078`, and the hamlet passes it back to you:
+   `W4C says YES. He's on APRS 144.390: meet him there.`
+4. **If he was heard on your own mode a moment ago,** the hamlet just says so: call him direct.
+5. **If he doesn't answer, or can't be asked:** `Leave a message? Y/N`. Say `Y`, type one line, and it's stored for him.
+
+Limits: three calls an hour per caller, and if W4C says `N`, nobody can call him through that hamlet for an hour.
+This first version introduces you; it doesn't relay your conversation. Tell us what you think on the
+[comments page](../comments.md).

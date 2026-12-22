@@ -10,7 +10,8 @@ hide:
 
 !!! note "What's built and what isn't"
     Everything on this page is **an idea or a plan** unless it says *built*. The commands `?`, `WHERE`, `MSG` and `R`
-    work today, on every mode a hamlet runs. `CALL` and the hamlet-to-hamlet parts below are **not built yet**.
+    work today, on every mode a hamlet runs. A first version of `CALL` is **in testing** at W4ERJ (next release);
+    the hamlet-to-hamlet parts below are **not built yet**.
 
 ## What a hamlet is for
 
@@ -45,7 +46,7 @@ call doesn't go through. **The rule to remember: talk to the hamlet, say who, sa
 | find W4C | `WHERE W4C` | built |
 | leave W4C a message | `MSG W4C QRV 40M 2100Z` | built |
 | read his own mail | `R` | built |
-| reach W4C now | `CALL W4C` | **planned** |
+| reach W4C now | `CALL W4C` | **in testing** ([how it works](../wiki/visiting.md#calling-a-station-through-a-hamlet-in-testing)) |
 | finish | `73` | built |
 
 The same words on every mode; only the way you address the hamlet changes (full guide: [Visiting a hamlet](../wiki/visiting.md)):
@@ -58,7 +59,7 @@ The same words on every mode; only the way you address the hamlet changes (full 
 | PSK31, RTTY, Olivia | `W4B DE W4A MSG W4C … K` |
 | CW | the same framing (**not built**; HAMLET may only answer in CW while its operator is at the keyboard) |
 
-**How a call would go (planned):** the hamlet answers right away with what it knows ("W4C heard 12 min ago on APRS,
+**How a call goes (first version in testing; asking other hamlets is planned):** the hamlet answers right away with what it knows ("W4C heard 12 min ago on APRS,
 asking, stand by"). If W4C is on a mode the hamlet can legally use right now, it asks him `Y / N / SKED`. If another
 hamlet has heard him, it asks that hamlet. If nobody has: "W4C not available. Leave a message? Y/N". The message waits
 about a day, and any hamlet that knows about it tells W4C when he turns up.
