@@ -25,9 +25,9 @@ No internet needed.
 <div class="release" markdown>
 <span class="rel-tag">Latest release</span>
 
-**HAMLET 0.6.2** · 22 December 2026 · *early preview*
+**HAMLET 0.6.3** · 23 December 2026 · *early preview*
 
-[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.2){ .md-button }
+[Download](download.md){ .md-button .md-button--primary } [What's new](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.3){ .md-button }
 </div>
 <!-- release:home:end -->
 
@@ -57,7 +57,7 @@ From Johnston, South Carolina (EM93). Send `?` or `MENU` and reply with a number
 <div markdown>
 ### News
 
-- **[HAMLET 0.6.0: radio first, and a map](news/posts/hamlet-0-6-0.md)**<br><small>22 December 2026</small>
+- **[HAMLET 0.6.0: radio first, and a map](news/posts/hamlet-0-6-0.md)**<br><small>23 December 2026</small>
 - **[HAMLET 0.5.0: easy upgrades](news/posts/hamlet-0-5-0.md)**<br><small>21 December 2026</small>
 - **[HAMLET 0.4.0: a Workflow screen and Winlink](news/posts/hamlet-0-4-0.md)**<br><small>20 December 2026</small>
 

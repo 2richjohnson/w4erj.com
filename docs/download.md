@@ -11,16 +11,16 @@ hide:
     [GitHub](https://github.com/2richjohnson/hamlet/issues).
 
 <!-- release:download:start -->
-## HAMLET 0.6.2
+## HAMLET 0.6.3
 
-Released **22 December 2026**. [Release notes](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.2) · [All versions](https://github.com/2richjohnson/hamlet/releases)
+Released **23 December 2026**. [Release notes](https://github.com/2richjohnson/hamlet/releases/tag/v0.6.3) · [All versions](https://github.com/2richjohnson/hamlet/releases)
 
 <div class="dl-grid" markdown>
 
 <div class="dl-card" markdown>
 ### :material-microsoft-windows: Windows
 
-[:material-microsoft-windows: Windows installer](https://github.com/2richjohnson/hamlet/releases/download/v0.6.2/HAMLET-0.6.2-windows-setup.exe){ .md-button .md-button--primary } <span class="dl-meta">HAMLET-0.6.2-windows-setup.exe · 38 MB</span>
+[:material-microsoft-windows: Windows installer](https://github.com/2richjohnson/hamlet/releases/download/v0.6.3/HAMLET-0.6.3-windows-setup.exe){ .md-button .md-button--primary } <span class="dl-meta">HAMLET-0.6.3-windows-setup.exe · 38 MB</span>
 
 Includes Direwolf and Hamlib. No administrator rights needed. [Install guide](wiki/install.md#windows)
 
@@ -31,7 +31,7 @@ Includes Direwolf and Hamlib. No administrator rights needed. [Install guide](wi
 ### :material-raspberry-pi: Raspberry Pi and Linux
 
 ```bash
-pipx install hamlet-radio==0.6.2
+pipx install hamlet-radio==0.6.3
 hamlet setup
 ```
 
@@ -42,7 +42,7 @@ From [PyPI](https://pypi.org/project/hamlet-radio/). [Install guide](wiki/instal
 ### :material-flask-outline: Try it, no radio
 
 ```bash
-pipx install hamlet-radio==0.6.2
+pipx install hamlet-radio==0.6.3
 hamlet --sim
 ```
 
