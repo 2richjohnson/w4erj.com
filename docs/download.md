@@ -24,7 +24,7 @@ Released **23 December 2026**. [Release notes](https://github.com/2richjohnson/h
 
 Includes Direwolf and Hamlib. No administrator rights needed. [Install guide](wiki/install.md#windows)
 
-<details><summary>SHA-256</summary><code class="sha">b7e341da500a8bb517d58e9e700efe5a81708b5c3a07c72939b257dbd2c1aadf</code></details>
+<details><summary>SHA-256</summary><code class="sha">f49e4e3987d74e00537fcac0ded083421a9a57dad968d24e5d2e98712406cee3</code></details>
 </div>
 
 <div class="dl-card" markdown>
