@@ -74,6 +74,7 @@ nav:
       - Modes: wiki/modes.md
       - Operating: wiki/operating.md
       - Part 97: wiki/part97.md
+  - Protocol (draft): spec/index.md
   - Map: map.md
   - News:
       - news/index.md
